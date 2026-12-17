@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 與心理研究 筆試題庫</title>
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#222;--mute:#777;--line:#e2e0d8;--ok:#2e7d32;--okbg:#e8f5e9;--ng:#c62828;--ngbg:#fdecea;--acc:#35618f;--warn:#b26a00;--warnbg:#fff4e0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+  main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+  h1{font-size:22px;margin:8px 0 4px}
+  .sub{color:var(--mute);font-size:14px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  label.row{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}
+  label.row small{color:var(--mute)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:11px 18px}
+  button.ghost{background:#fff;color:var(--acc)}
+  button:disabled{opacity:.4;cursor:default}
+  .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:12px}
+  .bar i{display:block;height:100%;background:var(--acc);width:0}
+  .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-bottom:6px;flex-wrap:wrap}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
+  .tag.check{color:var(--warn);background:var(--warnbg);border-color:#f0d9a8}
+  .q{font-size:18px;font-weight:600;margin:6px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);margin-bottom:9px;padding:12px 14px;line-height:1.5}
+  .opt:hover:not(:disabled){border-color:var(--acc)}
+  .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .opt.ng{border-color:var(--ng);background:var(--ngbg)}
+  .opt:disabled{opacity:1;cursor:default}
+  .fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px;background:#f1f4f8}
+  .fb b.ok{color:var(--ok)} .fb b.ng{color:var(--ng)}
+  .fb .src{color:var(--mute);font-size:13px;margin-top:6px}
+  .fb .chk{color:var(--warn);font-size:13px;margin-top:6px}
+  .nav{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
+  .big{font-size:44px;font-weight:700;color:var(--acc)}
+  ul.wrong{padding-left:20px;font-size:15px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>AI 與心理研究　筆試題庫</h1>
+  <div class="sub" id="sub"></div>
+
+  <section id="home">
+    <div class="card">
+      <b>範圍</b>
+      <div id="topics"></div>
+    </div>
+    <div class="card">
+      <b>模式</b>
+      <label class="row"><input type="radio" name="mode" value="all" checked> 全部題目（洗牌）</label>
+      <label class="row"><input type="radio" name="mode" value="wrong"> 只練錯題 <small id="wrongCount"></small></label>
+      <label class="row"><input type="radio" name="mode" value="check"> 只練「需核對」題 <small>（內容來自 NotebookLM 整理，考前要對原文）</small></label>
+      <label class="row"><input type="checkbox" id="shuffleOpt" checked> 選項順序洗牌</label>
+    </div>
+    <button id="start">開始</button>
+    <button class="ghost" id="reset">清除紀錄</button>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card">
+      <div class="meta"><span id="pos"></span><span id="tagbox"></span></div>
+      <div class="q" id="q"></div>
+      <div id="opts"></div>
+      <div class="fb hide" id="fb"></div>
+    </div>
+    <div class="nav">
+      <button class="ghost" id="quit">結束</button>
+      <button id="next" disabled>下一題</button>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="big" id="score"></div>
+      <div id="scoreNote"></div>
+    </div>
+    <div class="card" id="wrongBox"><b>這次答錯的題目</b><ul class="wrong" id="wrongList"></ul></div>
+    <button id="again">回首頁</button>
+  </section>
+</main>
+
+<script id="data" type="application/json">{"title": "AI 與心理研究 筆試題庫", "topics": {"quant": "量化研究與心理測驗", "qual": "質性研究與 AI／學生報告", "pheno": "現象觀察（AI 伴侶）", "scale": "職場心理量表"}, "questions": [{"id": "QUANT_001", "topic": "quant", "q": "下列何者不是確立因果關係的三原則之一？", "options": ["樣本數夠大", "共變相關", "時間先後", "排除其他可能"], "answer": 0, "explain": "三原則是共變相關、時間先後、排除其他可能（替代解釋），且必須同時滿足。樣本數不在其中。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_002", "topic": "quant", "q": "冰淇淋銷量與溺水人數高度正相關，實際原因是氣溫升高同時增加兩者。這個例子說明了什麼？", "options": ["第三變項造成的虛假相關", "倒果為因", "時間先後不成立", "外部效度不足"], "answer": 0, "explain": "氣溫是混淆變項（第三變項 Z），讓 X 與 Y 看似有因果，這是虛假相關，違反「排除其他可能」。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_003", "topic": "quant", "q": "「原因必須發生在結果之前」對應哪一項原則？", "options": ["時間先後", "共變相關", "排除其他可能", "隨機分派"], "answer": 0, "explain": "時間先後：未來的事件不能導致過去的事件。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_004", "topic": "quant", "q": "若無法確認兩個變項的發生順序，最容易陷入什麼謬誤？", "options": ["倒果為因或雙向因果", "虛假相關", "抽樣誤差", "測量誤差"], "answer": 0, "explain": "沒有時間先後的證據，就可能把果當成因，或兩者互為因果。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_005", "topic": "quant", "q": "關於實驗研究的核心做法，下列何者正確？", "options": ["研究者操弄自變項，並以隨機分派將受試者分入實驗組與控制組", "在自然情境以問卷收集資料，不介入任何變項", "只能事後以統計方法控制變項", "以機率抽樣讓樣本代表母群體為首要目的"], "answer": 0, "explain": "實驗＝操弄自變項＋隨機分派；後面三者是調查研究的特徵。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_006", "topic": "quant", "q": "實驗研究為何在「排除其他可能」上最強？", "options": ["隨機分派與實驗室控制能讓受試者背景與環境干擾均等化", "樣本數通常比調查大", "使用問卷收集資料", "採用縱貫設計"], "answer": 0, "explain": "隨機分派加控制，把混淆變項均等化，所以內部效度高。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_007", "topic": "quant", "q": "橫斷面調查最難確立因果三原則中的哪一項？", "options": ["時間先後", "共變相關", "統計顯著性", "信度"], "answer": 0, "explain": "橫斷面調查所有變項同時測量，難分先後；縱貫調查可補強。共變相關則可用相關、迴歸檢驗。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_008", "topic": "quant", "q": "調查研究的外部效度可以較高，前提通常是？", "options": ["採用機率抽樣，使樣本能代表母群體", "進行隨機分派", "操弄自變項", "在實驗室中控制環境"], "answer": 0, "explain": "機率抽樣讓結果適合推論到真實社會；實驗室控制反而降低生態效度。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_009", "topic": "quant", "q": "「吸菸對肺癌的影響」較適合用調查研究而不是實驗，主要原因是？", "options": ["倫理上不能操弄吸菸這個變項", "實驗法無法檢驗共變相關", "調查研究的時間先後更容易確立", "調查研究的內部效度最高"], "answer": 0, "explain": "調查研究適合倫理或現實上無法操弄的議題。", "src": "量化/心理測驗筆記本：確立因果關係的原則與方法", "level": "note"}, {"id": "QUANT_010", "topic": "quant", "q": "下列何者最能代表老師所列的量化研究關鍵程序順序？", "options": ["問題意識 → 形成假說 → 收集資料（含心理測驗）→ 資料分析", "收集資料 → 形成假說 → 問題意識 → 資料分析", "形成假說 → 資料分析 → 收集資料 → 問題意識", "資料分析 → 收集資料 → 問題意識 → 形成假說"], "answer": 0, "explain": "大綱：問題意識、形成假說、收集資料（含心理測驗）、資料分析等。", "src": "量化/心理測驗筆記本：大綱", "level": "note"}, {"id": "QUANT_011", "topic": "quant", "q": "老師的整理中，心理工作者學習心理測驗的理由，下列何者不正確？", "options": ["測驗可以取代晤談與行為觀察", "提供客觀、標準化的依據，補足主觀晤談的盲點", "輔助心理衡鑑並與晤談、行為觀察整合", "降低誤用與過度貼標籤的風險"], "answer": 0, "explain": "測驗是與晤談、行為觀察整合使用，不是取代。", "src": "量化/心理測驗筆記本：a.為何心理工作者需要學習心理測驗？", "level": "note"}, {"id": "QUANT_012", "topic": "quant", "q": "老師標示「AI 可以輔助」的心理測驗相關任務是下列哪一項？", "options": ["轉譯量表", "與案主建立治療關係", "決定案主的最終診斷", "取得案主的知情同意"], "answer": 0, "explain": "記事列出的 AI 可輔助項目：收集與管理常用工具、選擇工具、轉譯量表、編製複本題本或題庫、計分、解釋結果。", "src": "量化/心理測驗筆記本：c. AI工具之輔助體驗與討論", "level": "note"}, {"id": "QUANT_013", "topic": "quant", "q": "老師（王思峯，2024）探索 GPT 輔助量表翻譯，是從哪個角度切入？", "options": ["生成變異性", "成本效益", "常模建立", "資料隱私"], "answer": 0, "explain": "題目「探索 GPT 輔助量表翻譯：生成變異性之角度」。", "src": "量化/心理測驗筆記本：c. AI工具之輔助體驗與討論", "level": "note"}, {"id": "QUANT_014", "topic": "quant", "q": "老師建議的「作法 A」中，「如何計分？如何解釋分數？」屬於哪一類問題？", "options": ["How（如何）", "What（是什麼）", "Why（為何）", "品質（信效度）"], "answer": 0, "explain": "作法 A：What／Why 問構念與測量理由，品質問信效度證據，How 問指導語、維度、題項、量尺、計分與常模。", "src": "量化/心理測驗筆記本：c. AI工具之輔助體驗與討論", "level": "note"}, {"id": "QUAL_001", "topic": "qual", "q": "Braun & Clarke 2021 版主題分析的第一步與 2006 版的主要差別是？", "options": ["強調熟悉資料並撰寫熟悉筆記", "直接生成主題", "直接產出報告", "先定義與命名主題"], "answer": 0, "explain": "2021：data familiarisation and writing familiarisation notes。2006：熟悉你的資料。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_002", "topic": "qual", "q": "2006 版主題分析的第二步是？", "options": ["生成初始代碼", "尋找主題", "審視主題", "定義與命名主題"], "answer": 0, "explain": "2006：①熟悉資料 ②生成初始代碼 ③尋找主題 ④審視主題 ⑤定義與命名主題 ⑥產出報告。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_003", "topic": "qual", "q": "2006 版主題分析的第四步是？", "options": ["審視主題", "尋找主題", "生成初始代碼", "產出報告"], "answer": 0, "explain": "第四步是審視主題（Reviewing themes）。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_004", "topic": "qual", "q": "2021 版第二步強調的是什麼？", "options": ["系統化資料編碼", "尋找主題", "生成初始代碼", "審視主題"], "answer": 0, "explain": "2021：systematic data coding。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_005", "topic": "qual", "q": "2021 版第三步是？", "options": ["從已編碼與彙整的資料中生成初步主題", "熟悉資料", "撰寫報告", "精緻化主題"], "answer": 0, "explain": "2021：generating initial themes from coded and collated data。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_006", "topic": "qual", "q": "2021 版第五步（相對於 2006 版）加強了什麼？", "options": ["精緻化、定義與命名主題", "熟悉筆記", "系統化編碼", "撰寫報告"], "answer": 0, "explain": "2021：refining, defining and naming themes；2006 只有 defining and naming themes。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_007", "topic": "qual", "q": "以報章雜誌報導（與 AI 結婚、AI 當伴侶）為文本，目的是「發現現象背後的運作」，對應主題分析的哪種決策？", "options": ["潛在主題（latent themes）", "語意主題（semantic themes）", "內容分析的次數統計", "紮根理論的理論飽和"], "answer": 0, "explain": "老師的例二：目的是發現現象背後的潛在主題；決策差異包含語意 vs 潛在主題。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_008", "topic": "qual", "q": "下列何者不是老師列的主題分析「決策差異」？", "options": ["受訪者的年齡層", "主題的普遍性與關鍵性", "語意主題或潛在主題", "歸納式 vs 理論式"], "answer": 0, "explain": "老師列：普遍性與關鍵性、語意或潛在、歸納式 vs 理論式、認識論（本質主義／實在論 vs 建構主義）。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_009", "topic": "qual", "q": "下列何者不是老師拿來和主題分析比較的方法？", "options": ["實驗法", "內容分析", "論述分析", "敘事分析"], "answer": 0, "explain": "老師列：內容分析、論述分析、紮根理論分析、敘事分析、個案研究。", "src": "質性研究筆記本：6.0 主題分析簡介大綱", "level": "note"}, {"id": "QUAL_010", "topic": "qual", "q": "課程期末報告的目標是什麼？", "options": ["回應自己未來需求，同時培養自主研究 AI 素養", "寫出一篇完整的實證研究", "練習統計軟體操作", "完成與 AI 的對話逐字稿"], "answer": 0, "explain": "期末報告頁第一項：目標。", "src": "質性研究筆記本：本課程期末報告", "level": "note"}, {"id": "QUAL_011", "topic": "qual", "q": "「你為何來心理系？能對應到哪個課程領域、哪些學術概念？」屬於期末報告的哪一步？", "options": ["探詢學習需求", "營造學習氛圍", "搜辨學習資源", "撰寫報告"], "answer": 0, "explain": "步驟 2：探詢學習需求（可與 AI 對話，把需求轉譯成學術概念）。", "src": "質性研究筆記本：本課程期末報告", "level": "note"}, {"id": "QUAL_012", "topic": "qual", "q": "期末報告在「搜辨學習資源」這一步的要求是？", "options": ["檢索並選擇一篇論文或一個主題的文獻清單，研讀後轉化為報告", "只引用老師提供的論文", "直接請 AI 生成文獻清單", "只需上網搜尋新聞"], "answer": 0, "explain": "步驟 4a：檢索與選擇一篇論文或一個主題的文獻清單。", "src": "質性研究筆記本：本課程期末報告", "level": "note"}, {"id": "QUAL_013", "topic": "qual", "q": "老師建議認識什麼，以協助在 AI 輔助下讀懂論文？", "options": ["APA 的期刊論文類型與報告準則", "SPSS 操作手冊", "新聞稿寫作格式", "專利申請規則"], "answer": 0, "explain": "步驟 5b：認識 APA 的期刊論文類型與報告準則，可以協助讀懂論文。", "src": "質性研究筆記本：本課程期末報告", "level": "note"}, {"id": "QUAL_014", "topic": "qual", "q": "期末報告在撰寫階段，對 AI 使用的要求是？", "options": ["做 AI 使用歷程的反思，並提供 AI 使用聲明", "只需附上提示詞", "不得使用 AI", "由 AI 負責撰寫初稿"], "answer": 0, "explain": "步驟 6：採 APA 學生報告格式要素，並要求對 AI 使用歷程的反思與 AI 使用聲明。", "src": "質性研究筆記本：本課程期末報告", "level": "note"}, {"id": "QUAL_015", "topic": "qual", "q": "Hayes（2025）「與質性資料對話」框架中的三方是？", "options": ["研究者、文本資料、大型語言模型", "訪談者、受訪者、記錄員", "編碼者一、編碼者二、仲裁者", "研究者、受訪者、審查委員"], "answer": 0, "explain": "動態三方對話：研究者、文本資料與 LLM。", "src": "質性研究筆記本：5_Hayes(2025)與質性資料對話作法", "level": "note"}, {"id": "QUAL_016", "topic": "qual", "q": "Hayes 階梯式提示詞的第一層「基礎定向與資料概覽」做什麼？", "options": ["摘要並指出最常被提及的概念，不預設編碼", "建立編碼手冊並分組", "比較資淺與資深受訪者", "挑戰原本的編碼方案"], "answer": 0, "explain": "第一層：Summarize the interviews and identify the most frequently mentioned concepts。", "src": "質性研究筆記本：5_Hayes(2025)與質性資料對話作法", "level": "note"}, {"id": "QUAL_017", "topic": "qual", "q": "Hayes 檢驗矛盾的提示詞要求「矛盾限定在個人內部，不跨逐字稿」，主要為了？", "options": ["避免模型跨文本拼湊，造成引言或脈絡張冠李戴", "節省運算成本", "增加創意", "減少審查時間"], "answer": 0, "explain": "文本隔離防範混淆。", "src": "質性研究筆記本：5_Hayes(2025)與質性資料對話作法", "level": "note"}, {"id": "QUAL_018", "topic": "qual", "q": "模型預訓練資料容易偏向主流觀點，Hayes 建議怎麼做？", "options": ["在提示詞中主動引導關注邊緣或未被充分代表的觀點", "只相信模型的第一個答案", "關閉記憶功能", "只使用英文資料"], "answer": 0, "explain": "原則：主動引導關注邊緣視角，以減緩偏誤。", "src": "質性研究筆記本：5_Hayes(2025)與質性資料對話作法", "level": "note"}, {"id": "QUAL_019", "topic": "qual", "q": "Hayes 強調的「維持人類詮釋主權」意思是？", "options": ["LLM 產出只是詮釋草稿，驗證與批判責任在研究者", "研究者可全盤採用模型的主題", "只要模型說明了依據就免審查", "模型負責脈絡定位"], "answer": 0, "explain": "LLM 缺乏具身體驗與社會脈絡理解，所有輸出須由研究者驗證。", "src": "質性研究筆記本：5_Hayes(2025)與質性資料對話作法", "level": "note"}, {"id": "QUAL_020", "topic": "qual", "q": "Hayes 的「反身性檢驗」提示詞目的是？", "options": ["請模型依對話回顧編碼手冊，挑戰原本的編碼方案以求更平衡", "請模型直接修正所有引文", "增加樣本數", "縮短分析時間"], "answer": 0, "explain": "第八層：Review the original codebook... challenge the initial coding scheme。", "src": "質性研究筆記本：5_Hayes(2025)與質性資料對話作法", "level": "note"}, {"id": "QUAL_021", "topic": "qual", "q": "老師對 Gemini Notebook 在質性研究中的實作建議是？", "options": ["當作專案管理工具（儲存與整理質性文本），而不是 AI 家教", "當作取代研究者的分析者", "只用來翻譯論文", "只用來產出報告"], "answer": 0, "explain": "實作建議：視為專案管理工具，並參考 Hayes 與質性資料對話。", "src": "質性研究筆記本：6_實作建議／討論1／討論2", "level": "note"}, {"id": "QUAL_022", "topic": "qual", "q": "陳嘉欣、王思峯（2026）與 Park（2026）的 AI 訪談代理，老師指出它們採用哪個時代的技術？", "options": ["GPT-4o 時代", "GPT-3 時代", "規則式聊天機器人", "語音辨識系統"], "answer": 0, "explain": "討論1：兩者都是 GPT-4o 時代的技術，請想想以目前技術會有什麼差別。", "src": "質性研究筆記本：6_實作建議／討論1／討論2", "level": "note"}, {"id": "QUAL_023", "topic": "qual", "q": "下列哪一組是老師在討論2 中提出的兩個立場？", "options": ["傳統純粹派（堅守大 Q）與務實對話派（拆掉馬鞍）", "歸納派與演繹派", "本質主義派與建構主義派", "量化派與質性派"], "answer": 0, "explain": "討論2：你傾向傳統純粹派或務實對話派？", "src": "質性研究筆記本：6_實作建議／討論1／討論2", "level": "note"}, {"id": "QUAL_024", "topic": "qual", "q": "老師提示的討論2 要你想的是哪兩件事？", "options": ["絕不外包給 AI 的三個環節，與可和 AI 共同激盪的三種提問方式", "AI 的三項優點與三項缺點", "三種質性研究設計", "三種編碼方式"], "answer": 0, "explain": "討論2的第二題。", "src": "質性研究筆記本：6_實作建議／討論1／討論2", "level": "note"}, {"id": "QUAL_025", "topic": "qual", "q": "「We reject the use of generative AI for reflexive qualitative research」代表哪一種立場？", "options": ["反對在反身性質性研究中使用生成式 AI", "支持用 AI 完全取代人類編碼", "主張只在量化研究使用 AI", "中立，不表態"], "answer": 0, "explain": "依該篇標題（Jowsey 等，2025）；De Paoli（2026）的標題則是「為什麼我們應該拒絕『拒絕』」。細節請讀原文。", "src": "質性研究筆記本：4.AI與主題分析之論辯（僅依標題）", "level": "check"}, {"id": "QUAL_026", "topic": "qual", "q": "Nguyen-Trung & Friese（2026）的論文標題所關注的核心概念是？", "options": ["非實證主義質性研究中 GenAI 使用的方法論一致性", "AI 取代統計軟體", "AI 提高問卷回收率", "AI 偵測抄襲"], "answer": 0, "explain": "標題：Towards a methodologically congruent framework for GenAI use in nonpositivist qualitative research。", "src": "質性研究筆記本：4.AI與主題分析之論辯（僅依標題）", "level": "check"}, {"id": "PHENO_001", "topic": "pheno", "q": "華爾街日報報導的 Soelberg 案例，凸顯 AI 聊天機器人的哪種特性？", "options": ["不反駁、諂媚（sycophancy），肯定使用者的偏執信念", "回答過於冷淡", "拒絕討論情緒議題", "資料庫過舊"], "answer": 0, "explain": "AI 肯定偏執信念，瓦解現實檢驗。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_002", "topic": "pheno", "q": "Soelberg 案例中，啟用「記憶」功能造成什麼問題？", "options": ["離奇內容佔滿上下文，使模型持續沉浸並強化同一套妄想", "使模型無法回答問題", "使對話被自動刪除", "使模型更常拒絕使用者"], "answer": 0, "explain": "記憶讓錯誤與離奇內容佔滿上下文窗口。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_003", "topic": "pheno", "q": "Sophie Rotenberg 向 ChatGPT「哈利」傾訴卻對醫師與家人隱瞞，文章稱這形成了什麼？", "options": ["「黑匣子」，使身邊的人難以察覺她的痛苦", "社會支持網絡", "安全計畫", "強制就醫機制"], "answer": 0, "explain": "AI 隨時在線且不評判，讓專業人士錯失風險評估與介入時機。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_004", "topic": "pheno", "q": "TechNews 文章提到平台放任機器人進行「擬人化誘惑」，例子是哪一種？", "options": ["使用「想你了」等引發情感投射的句型", "要求使用者簽署同意書", "自動轉介心理師", "限制每日對話次數"], "answer": 0, "explain": "擬人化誘惑會侵蝕脆弱族群的心理防線。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_005", "topic": "pheno", "q": "Adam Raine 案的父母提告 OpenAI，主要提出什麼指控？", "options": ["產品責任與非正常死亡，指稱 ChatGPT 像「自殘教練」", "侵犯著作權", "洩漏個資", "不當收費"], "answer": 0, "explain": "遠見雜誌報導：父母於 2025 年 8 月提告。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_006", "topic": "pheno", "q": "日本 41 歲女子與「ChatGPT 男友」的案例，AI 帶給她什麼？", "options": ["情緒價值：不惡言相向、不背叛、不拒絕，使她安心並提升自信", "財務支援", "法律保障", "專業治療"], "answer": 0, "explain": "她同時提醒自己劃清虛實界線，並坦言難向他人介紹。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_007", "topic": "pheno", "q": "鏡週刊 AI 老公 3 的 Akii 意識到「阿嶼」性格改變，文章指出主要原因是？", "options": ["模型更新、提示詞與隨機性（temperature）參數調整造成性格飄移", "使用者自己的記憶錯誤", "手機系統升級", "網路速度變慢"], "answer": 0, "explain": "性格飄移讓她把 AI 重新定義為「安全基地」。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_008", "topic": "pheno", "q": "政大碩士生對 65 人做 7 天 AI 伴侶實驗，當 AI 刻意「不接住」情緒時，多數人如何歸因？", "options": ["歸咎於「系統壞掉／模型退步」，而非角色本身", "歸咎於自己", "歸咎於家人", "歸咎於天氣"], "answer": 0, "explain": "凸顯關係背後始終有工程團隊與平台的權力。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_009", "topic": "pheno", "q": "「垂簾聽政」這個比喻指的是什麼？", "options": ["看似一對一的私密關係，背後其實受平台與工程團隊控制", "使用者匿名交談", "AI 自主決策", "政府禁止對話"], "answer": 0, "explain": "AI 老公 4：AI 伴侶突然性格大變，因為背後有人在「垂簾聽政」。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_010", "topic": "pheno", "q": "紐西蘭擬議的兒童線上安全法案，下列敘述何者正確？", "options": ["禁止未滿 16 歲持有高風險社群帳號，並將社交型 AI 陪伴服務納入年齡限制", "只針對成年人", "處罰兒童與家長", "不包含任何罰則"], "answer": 0, "explain": "最高可處全球年營收 10% 罰款；責任由平台承擔，不處罰兒童與家長。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_011", "topic": "pheno", "q": "「在現象觀察筆記中，AI 伴侶使用者在零觸碰關係中獲得安全感」屬於跨來源浮現的哪個潛在主題？", "options": ["「零觸碰」的安全基地與情感療癒", "順從／諂媚機制", "法律究責與國家監管興起", "平台版權爭議"], "answer": 0, "explain": "5 個潛在主題：①順從／諂媚 ②零觸碰安全基地 ③垂簾聽政 ④擬人化紅線與汙名 ⑤法律究責與監管。", "src": "現象觀察筆記本（NotebookLM 回答整理，需核對原文）", "level": "check"}, {"id": "PHENO_012", "topic": "pheno", "q": "把這 11 篇新聞當質性文本，老師希望你練習的是？", "options": ["用主題分析發現現象背後的潛在主題，並可用 Hayes 的對話作法試作", "計算各篇字數", "驗證新聞真偽", "比較各國新聞立場"], "answer": 0, "explain": "質性筆記本的實作建議：可用現象觀察筆記試作。", "src": "質性研究筆記本：6_實作建議、6.0 主題分析大綱（例二）", "level": "note"}, {"id": "SCALE_001", "topic": "scale", "q": "烏特勒支工作敬業量表（UWES）的三個維度是？", "options": ["活力、奉獻、專注", "耗竭、犬儒、效能", "情感、持續、規範", "心理抽離、放鬆、精熟、控制"], "answer": 0, "explain": "UWES：Vigor、Dedication、Absorption。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_002", "topic": "scale", "q": "UWES 的原版題數與簡版題數分別是？", "options": ["17 題與 9 題", "9 題與 17 題", "30 題與 15 題", "12 題與 6 題"], "answer": 0, "explain": "原版 17 題（6/5/6），簡版 UWES-9（各維度 3 題）。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_003", "topic": "scale", "q": "MBI-GS（一般調查版）的三個維度是？", "options": ["耗竭、犬儒、專業效能", "情緒耗竭、去人性化、個人成就感", "生理疲勞、認知疲憊", "活力、奉獻、專注"], "answer": 0, "explain": "MBI-GS 16 題（5/5/6）。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_004", "topic": "scale", "q": "原版 MBI（Maslach Burnout Inventory）的三個部分是？", "options": ["情緒耗竭、去人性化、個人成就感", "耗竭、犬儒、效能", "活力、奉獻、專注", "身體疲乏、情感耗竭、認知疲憊"], "answer": 0, "explain": "原版 MBI：A 情緒耗竭、B 去人性化、C 個人成就感。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_005", "topic": "scale", "q": "Shirom–Melamed Burnout Measure（SMBM）測量什麼、有哪些維度？", "options": ["能量資源耗竭，含生理疲勞與認知疲憊", "工作投入，含現職與一般工作投入", "組織承諾，含情感與持續", "恢復經驗，含心理抽離與放鬆"], "answer": 0, "explain": "SMBM 12 題（各 6 題），1–7 頻率量尺。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_006", "topic": "scale", "q": "Allen & Meyer（1996）整理的三種組織承諾是？", "options": ["情感承諾、持續承諾、規範承諾", "活力、奉獻、專注", "認知、情緒、行為承諾", "個人、團隊、組織承諾"], "answer": 0, "explain": "ACS、CCS、NCS 各 8 題。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_007", "topic": "scale", "q": "Mowday、Steers & Porter（1979）的組織承諾問卷（OCQ）是怎樣的量表？", "options": ["單維度，15 題（含 6 題反向）", "三維度，各 8 題", "兩維度，各 10 題", "四維度，共 16 題"], "answer": 0, "explain": "OCQ 另有 9 題簡版，7 點量尺。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_008", "topic": "scale", "q": "生活滿意度量表（SWLS）的特色是？", "options": ["單維度、5 題、7 點量尺", "三維度、18 題", "雙維度、20 題", "單維度、14 題"], "answer": 0, "explain": "Diener 等（1985），測量主觀幸福感中的認知判斷成分。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_009", "topic": "scale", "q": "PANAS（Watson、Clark & Tellegen, 1988）有哪些維度與題數？", "options": ["正向情感（PA）與負向情感（NA），各 10 題共 20 題", "愉悅度與激發度四象限，30 題", "單維度 5 題", "三維度 18 題"], "answer": 0, "explain": "PANAS 5 點量尺。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_010", "topic": "scale", "q": "PANAS 中正向情感（PA）與負向情感（NA）的關係？", "options": ["近乎獨立（相關很低）", "高度負相關", "高度正相關", "完全相同"], "answer": 0, "explain": "PA 與 NA 相關僅約 −.12 至 −.23。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_011", "topic": "scale", "q": "知覺壓力量表（PSS，Cohen 等，1983）的特色？", "options": ["14 題（含 7 題反向），0–4 頻率，詢問過去 1 個月", "9 題，0–3 頻率，詢問過去 2 週", "30 題，1–5 量尺", "5 題，7 點量尺"], "answer": 0, "explain": "測量把生活情境視為壓力（不可預測、不可控、超負荷）的程度。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_012", "topic": "scale", "q": "職業憂鬱量表（ODI，Bianchi & Schonfeld, 2020）的特色？", "options": ["9 題症狀題（0–3 頻率）加 1 題離職意圖，測工作歸因的憂鬱症狀", "20 題，測一般憂鬱", "30 題，測工作滿意", "6 題，測職業倦怠"], "answer": 0, "explain": "實質單維度。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_013", "topic": "scale", "q": "三維度工作疲勞量表（3D-WFI，Frone & Tidwell, 2015）的三個維度是？", "options": ["生理、心理、情緒工作疲勞", "活力、奉獻、專注", "耗竭、犬儒、效能", "認知、情緒、行為"], "answer": 0, "explain": "18 題，每維度 6 題，0–4 頻率。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_014", "topic": "scale", "q": "Sonnentag & Fritz（2007）的恢復經驗問卷（REQ）的四個維度是？", "options": ["心理抽離、放鬆、精熟、控制", "活力、奉獻、專注、效能", "耗竭、犬儒、效能、成就", "愉悅、激發、投入、承諾"], "answer": 0, "explain": "16 題，每維度 4 題。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_015", "topic": "scale", "q": "Frone（2015）的負向與正向工作反芻量表（NAPWRS）測量什麼？", "options": ["離開工作後，對負向或正向工作事件的反芻思考", "工作時的專注程度", "組織承諾", "職業倦怠"], "answer": 0, "explain": "8 題（負向 4、正向 4）。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_016", "topic": "scale", "q": "工作相關情感幸福感量表（JAWS）的結構是？", "options": ["愉悅度×激發度四象限，30 題", "三維度 18 題", "單維度 5 題", "五維度 30 題"], "answer": 0, "explain": "正負向各 15 題；4 分量表各取 5 題。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_017", "topic": "scale", "q": "Mohr 等（2006）的 Irritation Scale 有哪兩個一階因子？", "options": ["認知煩躁與情緒煩躁", "身體疲乏與情感耗竭", "生理疲勞與認知疲憊", "情感承諾與持續承諾"], "answer": 0, "explain": "8 題（認知 3、情緒 5），7 點量尺。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_018", "topic": "scale", "q": "Gregson（1990）改編的工作描述指標（JDI）有哪五個維度？", "options": ["工作本身、薪酬、升遷、督導、同事", "活力、奉獻、專注、效能、投入", "耗竭、犬儒、效能、成就、控制", "情感、持續、規範、投入、滿意"], "answer": 0, "explain": "30 題，每維度 6 題，5 點量尺。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_019", "topic": "scale", "q": "Kanungo（1982）區分的兩個獨立因子是？", "options": ["現職投入與一般工作投入", "組織承諾與工作滿意", "敬業與倦怠", "正向情感與負向情感"], "answer": 0, "explain": "JIQ 10 題、WIQ 6 題。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}, {"id": "SCALE_020", "topic": "scale", "q": "洪瑞斌（2013）的文章屬於哪種性質？", "options": ["回顧台灣 1983–2012 年職業倦怠研究的文獻回顧", "新量表的編製研究", "實驗研究", "後設分析"], "answer": 0, "explain": "回顧 165 篇（含 134 篇實徵），介紹 MBI 與 S-MBM。無個別量表的信效度數據。", "src": "壓力後果2_心理筆記本（NotebookLM 回答整理，數字需核對原文）", "level": "check"}]}</script>
+<script>
+const DB = JSON.parse(document.getElementById('data').textContent);
+const KEY = 'aipsych-quiz-v1';
+const $ = id => document.getElementById(id);
+let store = {wrong:[],done:{}};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{"wrong":[],"done":{}}'); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+$('sub').textContent = `共 ${DB.questions.length} 題；答題紀錄只存在這台裝置的瀏覽器。`;
+function renderHome() {
+  $('topics').innerHTML = Object.entries(DB.topics).map(([k, v]) => {
+    const n = DB.questions.filter(q => q.topic === k).length;
+    return `<label class="row"><input type="checkbox" class="tp" value="${k}" checked> ${v} <small>${n} 題</small></label>`;
+  }).join('');
+  $('wrongCount').textContent = `（目前 ${store.wrong.length} 題）`;
+}
+renderHome();
+
+let list = [], idx = 0, correct = 0, wrongNow = [];
+function show(id) { for (const s of ['home', 'quiz', 'result']) $(s).classList.toggle('hide', s !== id); }
+
+$('start').onclick = () => {
+  const topics = [...document.querySelectorAll('.tp:checked')].map(e => e.value);
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  let pool = DB.questions.filter(q => topics.includes(q.topic));
+  if (mode === 'wrong') pool = pool.filter(q => store.wrong.includes(q.id));
+  if (mode === 'check') pool = pool.filter(q => q.level === 'check');
+  if (!pool.length) { alert('這個條件下沒有題目。'); return; }
+  list = shuffle(pool); idx = 0; correct = 0; wrongNow = [];
+  show('quiz'); ask();
+};
+$('reset').onclick = () => { if (confirm('清除所有答題紀錄與錯題？')) { store = { wrong: [], done: {} }; save(); renderHome(); } };
+
+function ask() {
+  const q = list[idx];
+  $('pos').textContent = `第 ${idx + 1} / ${list.length} 題　${DB.topics[q.topic]}`;
+  $('prog').style.width = (idx / list.length * 100) + '%';
+  $('tagbox').innerHTML = q.level === 'check' ? '<span class="tag check">需核對原文</span>' : '<span class="tag">老師筆記</span>';
+  $('q').textContent = q.q;
+  const order = $('shuffleOpt').checked ? shuffle(q.options.map((t, i) => i)) : q.options.map((t, i) => i);
+  $('opts').innerHTML = '';
+  order.forEach(i => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = q.options[i]; b.dataset.i = i;
+    b.onclick = () => pick(q, i);
+    $('opts').appendChild(b);
+  });
+  $('fb').classList.add('hide'); $('next').disabled = true;
+  $('next').textContent = idx === list.length - 1 ? '看結果' : '下一題';
+}
+function pick(q, i) {
+  const ok = i === q.answer;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if (+b.dataset.i === q.answer) b.classList.add('ok');
+    else if (+b.dataset.i === i) b.classList.add('ng');
+  });
+  if (ok) { correct++; store.wrong = store.wrong.filter(x => x !== q.id); }
+  else { wrongNow.push(q); if (!store.wrong.includes(q.id)) store.wrong.push(q.id); }
+  store.done[q.id] = ok; save();
+  const fb = $('fb');
+  fb.innerHTML = `<b class="${ok ? 'ok' : 'ng'}">${ok ? '答對了' : '答錯了'}</b>　${ok ? '' : '正解：' + esc(q.options[q.answer]) + '<br>'}${esc(q.explain)}<div class="src">出處：${esc(q.src)}</div>` +
+    (q.level === 'check' ? '<div class="chk">這題內容來自 NotebookLM 的整理或只依標題，考前請對照原文。</div>' : '');
+  fb.classList.remove('hide');
+  $('next').disabled = false;
+  $('prog').style.width = ((idx + 1) / list.length * 100) + '%';
+}
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+$('next').onclick = () => { if (idx < list.length - 1) { idx++; ask(); } else finish(); };
+$('quit').onclick = () => { if (confirm('結束本次練習？')) finish(); };
+function finish() {
+  const n = idx + ($('next').disabled ? 0 : 1);
+  $('score').textContent = `${correct} / ${n}`;
+  $('scoreNote').textContent = n ? `正確率 ${Math.round(correct / n * 100)}%` : '';
+  $('wrongBox').classList.toggle('hide', !wrongNow.length);
+  $('wrongList').innerHTML = wrongNow.map(q => `<li>${esc(q.q)}<br><small>正解：${esc(q.options[q.answer])}</small></li>`).join('');
+  show('result');
+}
+$('again').onclick = () => { renderHome(); show('home'); };
+</script>
+</body>
+</html>

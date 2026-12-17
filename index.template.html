@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 與心理研究 筆試題庫</title>
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#222;--mute:#777;--line:#e2e0d8;--ok:#2e7d32;--okbg:#e8f5e9;--ng:#c62828;--ngbg:#fdecea;--acc:#35618f;--warn:#b26a00;--warnbg:#fff4e0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+  main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+  h1{font-size:22px;margin:8px 0 4px}
+  .sub{color:var(--mute);font-size:14px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  label.row{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}
+  label.row small{color:var(--mute)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:11px 18px}
+  button.ghost{background:#fff;color:var(--acc)}
+  button:disabled{opacity:.4;cursor:default}
+  .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:12px}
+  .bar i{display:block;height:100%;background:var(--acc);width:0}
+  .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-bottom:6px;flex-wrap:wrap}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
+  .tag.check{color:var(--warn);background:var(--warnbg);border-color:#f0d9a8}
+  .q{font-size:18px;font-weight:600;margin:6px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);margin-bottom:9px;padding:12px 14px;line-height:1.5}
+  .opt:hover:not(:disabled){border-color:var(--acc)}
+  .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .opt.ng{border-color:var(--ng);background:var(--ngbg)}
+  .opt:disabled{opacity:1;cursor:default}
+  .fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px;background:#f1f4f8}
+  .fb b.ok{color:var(--ok)} .fb b.ng{color:var(--ng)}
+  .fb .src{color:var(--mute);font-size:13px;margin-top:6px}
+  .fb .chk{color:var(--warn);font-size:13px;margin-top:6px}
+  .nav{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
+  .big{font-size:44px;font-weight:700;color:var(--acc)}
+  ul.wrong{padding-left:20px;font-size:15px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>AI 與心理研究　筆試題庫</h1>
+  <div class="sub" id="sub"></div>
+
+  <section id="home">
+    <div class="card">
+      <b>範圍</b>
+      <div id="topics"></div>
+    </div>
+    <div class="card">
+      <b>模式</b>
+      <label class="row"><input type="radio" name="mode" value="all" checked> 全部題目（洗牌）</label>
+      <label class="row"><input type="radio" name="mode" value="wrong"> 只練錯題 <small id="wrongCount"></small></label>
+      <label class="row"><input type="radio" name="mode" value="check"> 只練「需核對」題 <small>（內容來自 NotebookLM 整理，考前要對原文）</small></label>
+      <label class="row"><input type="checkbox" id="shuffleOpt" checked> 選項順序洗牌</label>
+    </div>
+    <button id="start">開始</button>
+    <button class="ghost" id="reset">清除紀錄</button>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="card">
+      <div class="meta"><span id="pos"></span><span id="tagbox"></span></div>
+      <div class="q" id="q"></div>
+      <div id="opts"></div>
+      <div class="fb hide" id="fb"></div>
+    </div>
+    <div class="nav">
+      <button class="ghost" id="quit">結束</button>
+      <button id="next" disabled>下一題</button>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="big" id="score"></div>
+      <div id="scoreNote"></div>
+    </div>
+    <div class="card" id="wrongBox"><b>這次答錯的題目</b><ul class="wrong" id="wrongList"></ul></div>
+    <button id="again">回首頁</button>
+  </section>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const DB = JSON.parse(document.getElementById('data').textContent);
+const KEY = 'aipsych-quiz-v1';
+const $ = id => document.getElementById(id);
+let store = {wrong:[],done:{}};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{"wrong":[],"done":{}}'); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+$('sub').textContent = `共 ${DB.questions.length} 題；答題紀錄只存在這台裝置的瀏覽器。`;
+function renderHome() {
+  $('topics').innerHTML = Object.entries(DB.topics).map(([k, v]) => {
+    const n = DB.questions.filter(q => q.topic === k).length;
+    return `<label class="row"><input type="checkbox" class="tp" value="${k}" checked> ${v} <small>${n} 題</small></label>`;
+  }).join('');
+  $('wrongCount').textContent = `（目前 ${store.wrong.length} 題）`;
+}
+renderHome();
+
+let list = [], idx = 0, correct = 0, wrongNow = [];
+function show(id) { for (const s of ['home', 'quiz', 'result']) $(s).classList.toggle('hide', s !== id); }
+
+$('start').onclick = () => {
+  const topics = [...document.querySelectorAll('.tp:checked')].map(e => e.value);
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  let pool = DB.questions.filter(q => topics.includes(q.topic));
+  if (mode === 'wrong') pool = pool.filter(q => store.wrong.includes(q.id));
+  if (mode === 'check') pool = pool.filter(q => q.level === 'check');
+  if (!pool.length) { alert('這個條件下沒有題目。'); return; }
+  list = shuffle(pool); idx = 0; correct = 0; wrongNow = [];
+  show('quiz'); ask();
+};
+$('reset').onclick = () => { if (confirm('清除所有答題紀錄與錯題？')) { store = { wrong: [], done: {} }; save(); renderHome(); } };
+
+function ask() {
+  const q = list[idx];
+  $('pos').textContent = `第 ${idx + 1} / ${list.length} 題　${DB.topics[q.topic]}`;
+  $('prog').style.width = (idx / list.length * 100) + '%';
+  $('tagbox').innerHTML = q.level === 'check' ? '<span class="tag check">需核對原文</span>' : '<span class="tag">老師筆記</span>';
+  $('q').textContent = q.q;
+  const order = $('shuffleOpt').checked ? shuffle(q.options.map((t, i) => i)) : q.options.map((t, i) => i);
+  $('opts').innerHTML = '';
+  order.forEach(i => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = q.options[i]; b.dataset.i = i;
+    b.onclick = () => pick(q, i);
+    $('opts').appendChild(b);
+  });
+  $('fb').classList.add('hide'); $('next').disabled = true;
+  $('next').textContent = idx === list.length - 1 ? '看結果' : '下一題';
+}
+function pick(q, i) {
+  const ok = i === q.answer;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if (+b.dataset.i === q.answer) b.classList.add('ok');
+    else if (+b.dataset.i === i) b.classList.add('ng');
+  });
+  if (ok) { correct++; store.wrong = store.wrong.filter(x => x !== q.id); }
+  else { wrongNow.push(q); if (!store.wrong.includes(q.id)) store.wrong.push(q.id); }
+  store.done[q.id] = ok; save();
+  const fb = $('fb');
+  fb.innerHTML = `<b class="${ok ? 'ok' : 'ng'}">${ok ? '答對了' : '答錯了'}</b>　${ok ? '' : '正解：' + esc(q.options[q.answer]) + '<br>'}${esc(q.explain)}<div class="src">出處：${esc(q.src)}</div>` +
+    (q.level === 'check' ? '<div class="chk">這題內容來自 NotebookLM 的整理或只依標題，考前請對照原文。</div>' : '');
+  fb.classList.remove('hide');
+  $('next').disabled = false;
+  $('prog').style.width = ((idx + 1) / list.length * 100) + '%';
+}
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+$('next').onclick = () => { if (idx < list.length - 1) { idx++; ask(); } else finish(); };
+$('quit').onclick = () => { if (confirm('結束本次練習？')) finish(); };
+function finish() {
+  const n = idx + ($('next').disabled ? 0 : 1);
+  $('score').textContent = `${correct} / ${n}`;
+  $('scoreNote').textContent = n ? `正確率 ${Math.round(correct / n * 100)}%` : '';
+  $('wrongBox').classList.toggle('hide', !wrongNow.length);
+  $('wrongList').innerHTML = wrongNow.map(q => `<li>${esc(q.q)}<br><small>正解：${esc(q.options[q.answer])}</small></li>`).join('');
+  show('result');
+}
+$('again').onclick = () => { renderHome(); show('home'); };
+</script>
+</body>
+</html>
